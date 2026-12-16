@@ -7,7 +7,7 @@
    where a line of text or a button does. */
 
 export const ISO_MOTIFS = ["building", "tiles", "blocks", "drawers", "grid", "steps", "page", "flow", "sliders", "cloud", "stamp",
-  "parcel", "rooms", "sheets", "pen", "storeys", "light", "crowd", "talk"] as const;
+  "parcel", "rooms", "storeys", "crowd", "talk"] as const;
 /** A module's subject, drawn: the product's own building rising on its parcel (the site, the app's first wait), and each room's. */
 export type IsoMotif = (typeof ISO_MOTIFS)[number];
 
@@ -189,21 +189,6 @@ const DRAWINGS: Record<IsoMotif, Pair> = {
       part("rise", { x: 0, y: 0, z: 0.1, w: 1.5, d: 0.12, h: 0.8 }, at(0)),
       part("rise", { x: 0, y: 0.12, z: 0.1, w: 0.12, d: 1.38, h: 0.8, edge: "side-x" }, at(0.4))],
   },
-  // Blueprint: a sheet's leaves laid one on another
-  sheets: {
-    whole: () => [0, 1, 2].map((k) => part("slide", { x: 0, y: 0, z: k * 0.24, w: 2, d: 1.4, h: 0.05, edge: k === 2 }, at(k * 0.35), from(0.6, -0.3))),
-    small: () => [0, 1].map((k) => part("slide", { x: 0, y: 0, z: k * 0.35, w: 1.4, d: 1.1, h: 0.08, edge: k === 1 }, at(k * 0.5), from(0.5, -0.3))),
-  },
-  // Tuval: a line drawn on the sheet, piece after piece
-  pen: {
-    whole: () => {
-      const pieces: Box[] = [{ x: 0.2, y: 1.4, w: 1.12, d: 0.12 }, { x: 1.2, y: 0.5, w: 0.12, d: 1.02 }, { x: 1.2, y: 0.5, w: 0.94, d: 0.12 },
-        { x: 2.02, y: 0.2, w: 0.12, d: 0.42 }];
-      return [plate({ x: 0, y: 0, w: 2.4, d: 1.8, h: 0.04 }),
-        ...pieces.map((one, k) => part("rise", { ...one, z: 0.04, h: 0.07, edge: k === pieces.length - 1 }, at(k * 0.3)))];
-    },
-    small: () => [part("rise", { x: 0, y: 1.0, w: 1.2, d: 0.16, h: 0.1 }, at(0)), part("rise", { x: 1.04, y: 0, w: 0.16, d: 1.16, h: 0.1, edge: true }, at(0.4))],
-  },
   // Mies: a building set up storey by storey, each a slab on its columns
   storeys: {
     whole: () => [plate({ x: 0, y: 0, w: 2, d: 1.5, h: 0.08 }),
@@ -215,20 +200,6 @@ const DRAWINGS: Record<IsoMotif, Pair> = {
     small: () => [plate({ x: 0, y: 0, w: 1.4, d: 1.1, h: 0.1 }),
       ...([[0.1, 0.9], [1.2, 0.9]] as const).map(([x, y]) => part("rise", { x, y, z: 0.1, w: 0.12, d: 0.12, h: 0.6 }, at(0))),
       part("rise", { x: 0, y: 0, z: 0.7, w: 1.4, d: 1.1, h: 0.1, edge: true }, at(0.3))],
-  },
-  // Render: a body in the light, its shadow going round with the sun
-  light: {
-    whole: () => [plate({ x: 0, y: 0, w: 2.6, d: 2.2, h: 0.04 }),
-      part("step", { x: 1.5, y: 0.9, z: 0.04, w: 0.9, d: 0.5, h: 0.01 }, at(0)),
-      part("step", { x: 0.9, y: 1.5, z: 0.04, w: 0.5, d: 0.6, h: 0.01 }, at(0.8)),
-      part("step", { x: 0.3, y: 1.3, z: 0.04, w: 0.6, d: 0.6, h: 0.01 }, at(1.6)),
-      plate({ x: 0.9, y: 0.8, z: 0.04, w: 0.6, d: 0.6, h: 0.7, edge: true }),
-      part("step", { x: 0.2, y: 0.3, z: 1.7, w: 0.2, d: 0.2, h: 0.2 }, at(0)),
-      part("step", { x: 0.3, y: -0.3, z: 1.8, w: 0.2, d: 0.2, h: 0.2 }, at(0.8)),
-      part("step", { x: 1.6, y: -0.2, z: 1.7, w: 0.2, d: 0.2, h: 0.2 }, at(1.6))],
-    small: () => [part("step", { x: 0.9, y: 0.5, w: 0.8, d: 0.6, h: 0.02 }, at(0)),
-      plate({ x: 0.3, y: 0.3, w: 0.6, d: 0.6, h: 0.8, edge: true }),
-      part("step", { x: 0, y: -0.4, z: 1.3, w: 0.25, d: 0.25, h: 0.25 }, at(0))],
   },
   // Sullivan: people going one after another to a door
   crowd: {

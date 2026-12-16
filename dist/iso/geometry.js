@@ -1,5 +1,5 @@
 export const ISO_MOTIFS = ["building", "tiles", "blocks", "drawers", "grid", "steps", "page", "flow", "sliders", "cloud", "stamp",
-    "parcel", "rooms", "sheets", "pen", "storeys", "light", "crowd", "talk"];
+    "parcel", "rooms", "storeys", "crowd", "talk"];
 const COS = Math.cos(Math.PI / 6);
 const SIN = Math.sin(Math.PI / 6);
 const flat = ([x, y, z]) => [(x - y) * COS, (x + y) * SIN - z];
@@ -132,19 +132,6 @@ const DRAWINGS = {
             part("rise", { x: 0, y: 0, z: 0.1, w: 1.5, d: 0.12, h: 0.8 }, at(0)),
             part("rise", { x: 0, y: 0.12, z: 0.1, w: 0.12, d: 1.38, h: 0.8, edge: "side-x" }, at(0.4))],
     },
-    sheets: {
-        whole: () => [0, 1, 2].map((k) => part("slide", { x: 0, y: 0, z: k * 0.24, w: 2, d: 1.4, h: 0.05, edge: k === 2 }, at(k * 0.35), from(0.6, -0.3))),
-        small: () => [0, 1].map((k) => part("slide", { x: 0, y: 0, z: k * 0.35, w: 1.4, d: 1.1, h: 0.08, edge: k === 1 }, at(k * 0.5), from(0.5, -0.3))),
-    },
-    pen: {
-        whole: () => {
-            const pieces = [{ x: 0.2, y: 1.4, w: 1.12, d: 0.12 }, { x: 1.2, y: 0.5, w: 0.12, d: 1.02 }, { x: 1.2, y: 0.5, w: 0.94, d: 0.12 },
-                { x: 2.02, y: 0.2, w: 0.12, d: 0.42 }];
-            return [plate({ x: 0, y: 0, w: 2.4, d: 1.8, h: 0.04 }),
-                ...pieces.map((one, k) => part("rise", { ...one, z: 0.04, h: 0.07, edge: k === pieces.length - 1 }, at(k * 0.3)))];
-        },
-        small: () => [part("rise", { x: 0, y: 1.0, w: 1.2, d: 0.16, h: 0.1 }, at(0)), part("rise", { x: 1.04, y: 0, w: 0.16, d: 1.16, h: 0.1, edge: true }, at(0.4))],
-    },
     storeys: {
         whole: () => [plate({ x: 0, y: 0, w: 2, d: 1.5, h: 0.08 }),
             ...[0, 1].flatMap((k) => {
@@ -155,19 +142,6 @@ const DRAWINGS = {
         small: () => [plate({ x: 0, y: 0, w: 1.4, d: 1.1, h: 0.1 }),
             ...[[0.1, 0.9], [1.2, 0.9]].map(([x, y]) => part("rise", { x, y, z: 0.1, w: 0.12, d: 0.12, h: 0.6 }, at(0))),
             part("rise", { x: 0, y: 0, z: 0.7, w: 1.4, d: 1.1, h: 0.1, edge: true }, at(0.3))],
-    },
-    light: {
-        whole: () => [plate({ x: 0, y: 0, w: 2.6, d: 2.2, h: 0.04 }),
-            part("step", { x: 1.5, y: 0.9, z: 0.04, w: 0.9, d: 0.5, h: 0.01 }, at(0)),
-            part("step", { x: 0.9, y: 1.5, z: 0.04, w: 0.5, d: 0.6, h: 0.01 }, at(0.8)),
-            part("step", { x: 0.3, y: 1.3, z: 0.04, w: 0.6, d: 0.6, h: 0.01 }, at(1.6)),
-            plate({ x: 0.9, y: 0.8, z: 0.04, w: 0.6, d: 0.6, h: 0.7, edge: true }),
-            part("step", { x: 0.2, y: 0.3, z: 1.7, w: 0.2, d: 0.2, h: 0.2 }, at(0)),
-            part("step", { x: 0.3, y: -0.3, z: 1.8, w: 0.2, d: 0.2, h: 0.2 }, at(0.8)),
-            part("step", { x: 1.6, y: -0.2, z: 1.7, w: 0.2, d: 0.2, h: 0.2 }, at(1.6))],
-        small: () => [part("step", { x: 0.9, y: 0.5, w: 0.8, d: 0.6, h: 0.02 }, at(0)),
-            plate({ x: 0.3, y: 0.3, w: 0.6, d: 0.6, h: 0.8, edge: true }),
-            part("step", { x: 0, y: -0.4, z: 1.3, w: 0.25, d: 0.25, h: 0.25 }, at(0))],
     },
     crowd: {
         whole: () => [plate({ x: 0, y: 0.08, w: 2.4, d: 2.2, h: 0.04 }),
