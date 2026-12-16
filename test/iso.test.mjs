@@ -59,7 +59,7 @@ test("a wait and an empty place draw the motif of the module they stand in, a li
   const pointsOf = (html) => polygons(html).map((one) => one.match(/points="([^"]+)"/)[1]);
   // outside every module: the product's own building
   assert.deepEqual(pointsOf(renderToStaticMarkup(h(IsoLoader, { label: "Loading…" }))), faces("building", false));
-  for (const motif of ["rooms", "ledger", "crowd"]) {
+  for (const motif of ["rooms", "talk", "crowd"]) {
     const within = (child) => renderToStaticMarkup(h(IsoScope, { motif }, child));
     assert.deepEqual(pointsOf(within(h(IsoLoader, { label: "Loading…" }))), faces(motif, false), motif);
     assert.deepEqual(pointsOf(within(h(IsoLoader, { size: "row", quiet: true }))), faces(motif, true), motif);

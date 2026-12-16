@@ -13,7 +13,7 @@ import { AT_ONE, everyTick, monthAt, ROUND_TICKS, ZOOMS } from "./scale.js";
    pointer names the step under it and a bar opens what it holds. The bars grow from their first step, still where motion is asked
    to be reduced. Its axis is any time's: `at` a step of it in words, `tick` its written steps (none: their numbers, by the quarter
    and the year, as months are written), `words.axis` its name.
-   What a room draws under the lanes on the same axis (the Aldo cockpit's money, `eemh-design/lanes/flow`) comes in as `under`: its
+   What a room draws under the lanes on the same axis comes in as `under`: its
    steps, its key at the lanes' head, its values in the names' column, itself on the moving strip and its lines where the pointer
    reads a step. Without it the lanes stand as high as their rows.
    Moved from the panel's cockpit (src/panel/cockpit/TimeLanes.tsx) in v0.8.0 so the panel and Render draw one; the words come from

@@ -57,7 +57,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
 export type ButtonLinkProps = Omit<BaseLinkProps, "size"> & { size?: Exclude<keyof typeof SIZED, "tile"> };
 
-/* The panel's link that looks a button (Aldo's way to a Zaha study): a control as the button is, 28 high, its name on one line, its
+/* The panel's link that looks a button: a control as the button is, 28 high, its name on one line, its
    icon at 16 and its variant named on the element; beUI's own link drew it 32 high with a 24px arrow (22.10.2026 scan). */
 export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(function ButtonLink({ className, variant = "primary", size = "md", ...rest }, ref) {
   return (

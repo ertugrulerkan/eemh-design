@@ -1,12 +1,11 @@
-// The time lanes (./lanes, ./lanes/flow, v0.8.0): their arithmetic, moved from the panel's cockpit with its tests, a run's spans on
-// their own clock, and the lanes drawn with the room's words, with and without the money under them.
+// The time lanes (./lanes, v0.8.0): their arithmetic, moved from the panel's cockpit with its tests, a run's spans on their own
+// clock, and the lanes drawn with the room's words, with and without a strip under them.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { TimeLanes } from "eemh-design/lanes";
 import { everyTick, monthAt, ROUND_TICKS, RUN_STEPS, secondsOf, STEPS_MS, tickOf, ticks, timed, trough } from "eemh-design/lanes/scale";
-import { flowUnder } from "eemh-design/lanes/flow";
 
 test("the deepest a running total goes is the month the money needed peaks; none when it never goes under nought", () => {
   assert.deepEqual(trough([-52, -52.1, -60.4, -58, 3]), { at: 2, value: -60.4 });
@@ -78,17 +77,10 @@ test("the lanes say the room's words and stand as high as their rows where nothi
   assert.ok(html.includes("1×"));
 });
 
-test("the money under the lanes brings its key and its months, and the lanes then fill the room's height", () => {
-  const flow = { net: [-50, -10, 20, 70], total: [-50, -60, -40, 30], short: (n) => `${n} Mn`, whole: (n) => `${n} TL` };
-  const words = { net: "Ayın neti", total: "Birikimli toplam", in: "Giren", out: "Çıkan", peak: (value, month) => `En çok ${value} · ay ${month}` };
-  const under = flowUnder(flow, words);
-  assert.equal(under.steps, 4);
+test("a strip under the lanes brings its key, and the lanes then fill the room's height", () => {
+  const under = { steps: 4, legend: h("span", null, "Giren"), draw: () => h("i", null), read: (step) => `ay ${step} -60 TL` };
   const html = renderToStaticMarkup(h(TimeLanes, { lanes: [lane("a", 0, 2)], at: String, words: { ...WORDS, axis: "Ay" }, locale: "tr", under }));
-  for (const word of ["Giren", "Çıkan", "Birikimli toplam", "Ay"]) assert.ok(html.includes(word), word);
+  for (const word of ["Giren", "Ay"]) assert.ok(html.includes(word), word);
   assert.doesNotMatch(html, /height:52px/);
   assert.match(html, /flex-1/);
-  // what the pointer reads of a month and the scale's round values come from the money's own words
-  assert.ok(renderToStaticMarkup(h("div", null, under.read(1))).includes("-60 TL"));
-  const marks = renderToStaticMarkup(h("div", null, under.marks({ steps: 4, width: 10, span: 40, hover: null, top: 52, height: 300 })));
-  assert.ok(marks.includes("-100 Mn") && marks.includes("50 Mn"), marks);
 });

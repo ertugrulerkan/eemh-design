@@ -1,5 +1,5 @@
 export const ISO_MOTIFS = ["building", "tiles", "blocks", "drawers", "grid", "steps", "page", "flow", "sliders", "cloud", "stamp",
-    "parcel", "rooms", "sheets", "pen", "storeys", "light", "crowd", "ledger", "talk"];
+    "parcel", "rooms", "sheets", "pen", "storeys", "light", "crowd", "talk"];
 const COS = Math.cos(Math.PI / 6);
 const SIN = Math.sin(Math.PI / 6);
 const flat = ([x, y, z]) => [(x - y) * COS, (x + y) * SIN - z];
@@ -176,11 +176,6 @@ const DRAWINGS = {
             ...[0, 1, 2, 3].flatMap((k) => person(1.1 + (k % 2) * 0.12, 0.25 + k * 0.45, 0.04, 0.2, at(k * 0.25), from(0, 0.45)))],
         small: () => [plate({ x: 0, y: 0, w: 0.3, d: 0.1, h: 1.2 }), plate({ x: 0.9, y: 0, w: 0.3, d: 0.1, h: 1.2 }),
             plate({ x: 0.3, y: 0, z: 0.95, w: 0.6, d: 0.1, h: 0.25, edge: "side-y" }), ...person(0.42, 0.35, 0, 0.36, at(0), from(0, 0.6))],
-    },
-    ledger: {
-        whole: () => [plate({ x: 0, y: 0, w: 2.5, d: 0.9, h: 0.04 }),
-            ...[0.5, 0.85, 0.65, 1.25].map((h, k) => part("rise", { x: 0.15 + k * 0.58, y: 0.25, z: 0.04, w: 0.4, d: 0.4, h, edge: k === 3 }, at(k * 0.3)))],
-        small: () => [0.6, 1.2].map((h, k) => part("rise", { x: k * 0.7, y: 0, w: 0.5, d: 0.5, h, edge: k === 1 }, at(k * 0.4))),
     },
     talk: {
         whole: () => [plate({ x: 0, y: 0, w: 2.4, d: 1.5, h: 0.04 }),

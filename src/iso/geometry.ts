@@ -7,7 +7,7 @@
    where a line of text or a button does. */
 
 export const ISO_MOTIFS = ["building", "tiles", "blocks", "drawers", "grid", "steps", "page", "flow", "sliders", "cloud", "stamp",
-  "parcel", "rooms", "sheets", "pen", "storeys", "light", "crowd", "ledger", "talk"] as const;
+  "parcel", "rooms", "sheets", "pen", "storeys", "light", "crowd", "talk"] as const;
 /** A module's subject, drawn: the product's own building rising on its parcel (the site, the app's first wait), and each room's. */
 export type IsoMotif = (typeof ISO_MOTIFS)[number];
 
@@ -238,12 +238,6 @@ const DRAWINGS: Record<IsoMotif, Pair> = {
       ...[0, 1, 2, 3].flatMap((k) => person(1.1 + (k % 2) * 0.12, 0.25 + k * 0.45, 0.04, 0.2, at(k * 0.25), from(0, 0.45)))],
     small: () => [plate({ x: 0, y: 0, w: 0.3, d: 0.1, h: 1.2 }), plate({ x: 0.9, y: 0, w: 0.3, d: 0.1, h: 1.2 }),
       plate({ x: 0.3, y: 0, z: 0.95, w: 0.6, d: 0.1, h: 0.25, edge: "side-y" }), ...person(0.42, 0.35, 0, 0.36, at(0), from(0, 0.6))],
-  },
-  // Aldo: the money's columns rising one after another
-  ledger: {
-    whole: () => [plate({ x: 0, y: 0, w: 2.5, d: 0.9, h: 0.04 }),
-      ...[0.5, 0.85, 0.65, 1.25].map((h, k) => part("rise", { x: 0.15 + k * 0.58, y: 0.25, z: 0.04, w: 0.4, d: 0.4, h, edge: k === 3 }, at(k * 0.3)))],
-    small: () => [0.6, 1.2].map((h, k) => part("rise", { x: k * 0.7, y: 0, w: 0.5, d: 0.5, h, edge: k === 1 }, at(k * 0.4))),
   },
   // Steilneset: a conversation, a word said and its answer coming in from the other side, the answer edged (ana 2322, 23.10.2026)
   talk: {

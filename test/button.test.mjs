@@ -49,7 +49,7 @@ test("every button names its variant on the element, the default too, so a host'
 
 
 test("the panel's link is a control as its button is: 28 high, its icon at 16, its variant named on the element", () => {
-  // the Aldo room's links to Zaha (22.10.2026 scan): beUI's own link drew them 32 high with a 24px arrow and no variant name
+  // the panel's links (22.10.2026 scan): beUI's own link drew them 32 high with a 24px arrow and no variant name
   for (const size of [undefined, "sm", "md", "lg"]) {
     const got = classes(h(ButtonLink, { size, href: "/zaha" }, "Open the study"));
     assert.ok(got.has("h-7") && got.has("whitespace-nowrap") && !got.has("h-8") && !got.has("h-10") && !got.has("h-12"), [...got].join(" "));

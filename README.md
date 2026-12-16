@@ -55,7 +55,7 @@ all draw with. Each of those stays in its own repository and takes this package 
     v0.5.3: `--chart-3` and `--chart-4` sit inside the chart lightness band with chroma and 3 : 1 against the card in both themes, and stay
     apart from their neighbours under colour-blind simulation (tokens/pairs.json `marks` holds the contrast).
     v0.5.4: `ButtonLink` is the panel's link drawn as a control: 28 high, its icon at 16, its variant named on the element; beUI's
-    own link, at its own sizes, is `BeuiButtonLink`, for the site's pages (beUI's drew the Aldo room's links 32 high with a 24px arrow).
+    own link, at its own sizes, is `BeuiButtonLink`, for the site's pages (beUI's drew the panel's links 32 high with a 24px arrow).
   - `src/button/registry/`: what it is built on, as its registries ship it (beUI's `motion/button/base`, its `lib/ease` and
     `lib/hooks/use-hover-capable`, shadcn's `lib/utils`), byte for byte but for the import paths, which are relative here. They
     are synced as the panel syncs its own (ui-rules K2: fetch the item's JSON, compare `files[].content`), never edited. The
@@ -75,7 +75,7 @@ all draw with. Each of those stays in its own repository and takes this package 
     subject and in no other module: the product's building rising on its parcel, the overview's cards, projects' blocks, a plan
     chest's drawers, a table's grid, a process's steps, a template's page, a flow's piece passing, settings' slides, a connection's
     cloud, the administration's stamp, Nolli's parcels, Zaha's rooms, Blueprint's sheets, Tuval's pen line, Mies's storeys on their
-    columns, Render's light and shadow, Sullivan's people at a door, Aldo's money columns, Steilneset's word and its answer. Each
+    columns, Render's light and shadow, Sullivan's people at a door, Steilneset's word and its answer. Each
     whole, and small (a few of its parts) for a line and a button; each part's faces at 30 degrees, its delay into the 2.4 s turn
     and where it comes from; the view box framed round them. `SOANE belgeler/iso-motifler-2026-10-23-siza.md` holds which room draws which.
   - `src/iso/index.tsx` (`eemh-design/iso`): `IsoScope` (where a module's screens begin: every drawing under it draws its `motif`;
@@ -98,11 +98,11 @@ all draw with. Each of those stays in its own repository and takes this package 
   not turns what it hands it and what it is handed (Mies: +Z up, front -Y).
 - v0.9.0 (24.10.2026, TASARIM-DILI §8 "`--chart-1…5` emekliliği"): the old chart colours `--chart-1`…`--chart-5` are gone from
   `tokens/color.json` (both themes) and their two marks from `pairs.json`. Every room had moved to `--viz-1…6` (step 2 of the design
-  language); on 24.10 no consumer named them (`git grep` over eemh-ronchamp, -render, -tuval, -mies, -blueprint, -steilneset, -aldo
-  and -sullivan), and the panel's ui-lint keeps refusing them (C5).
+  language); on 24.10 no consumer named them (`git grep` over every repository that took this
+  package), and the panel's ui-lint keeps refusing them (C5).
 - `src/lanes/` (v0.8.0, 24.10.2026, ana's decision (a) on the design language's Render row: "İş kuyruğu `TimeLanes` ile"): the
   panel's trace waterfall (the owner's example, 22-23.10.2026), which the panel's cockpit held (`src/panel/cockpit/TimeLanes.tsx`
-  and the lane half of `scale.ts`), moved here so the panel's Aldo cockpit and automation room and Render's queue draw one:
+  and the lane half of `scale.ts`), moved here so the panel's automation room and Render's queue draw one:
   - `src/lanes/scale.ts` (`eemh-design/lanes/scale`): the lane's arithmetic, framework-free (the zoom steps, an axis' round values, the steps its words are
     written at, the deepest a running total goes, the step under a point) and a run's clock: `timed` lays what ran on its run's own
     clock in the first of `STEPS_MS` that holds the whole in `RUN_STEPS` or fewer, `tickOf` writes a tick in that step's one unit
@@ -114,13 +114,8 @@ all draw with. Each of those stays in its own repository and takes this package 
     lines in the pointer's readout). v0.8.1: its own width decides its names' column (a container query): 20rem and narrower (a
     studio's inspector on a phone), the names take 5rem instead of 7 to 9 (a `minmax` track grows to its most before a fraction gets any), so the bars keep their
     room.
-  - `src/lanes/flow.tsx` (`eemh-design/lanes/flow`): `flowUnder`, the Aldo cockpit's money under the lanes (each month's in and
-    out, the running total, its deepest point's ring breathing out three times, `--animate-peak`, the panel's `.cockpit-peak`
-    until v0.8.0). Apart from the lanes, so a lane drawn without money carries no chart library: `recharts` is needed by this
-    file alone.
 
-  It needs `react`, `motion`, `lucide-react` and `radix-ui` from the consumer, and `recharts` for `./lanes/flow` (peer
-  dependencies, optional). A consumer names `dist/lanes` as a source beside `dist/button`
+  It needs `react`, `motion`, `lucide-react` and `radix-ui` from the consumer (peer dependencies, optional). A consumer names `dist/lanes` as a source beside `dist/button`
   (`@source "<path to>/node_modules/eemh-design/dist/lanes";`).
 - `src/vite/` (v0.4.0, 13b-P2b): the fix for motion-dom's keyboard press, which the button presses through, kept with it: the file
   `dist/es/gestures/press/utils/keyboard.mjs` (the same from 13.3.0 to 14.4.0) leaves the keyup and blur listeners of every Enter
