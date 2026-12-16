@@ -90,6 +90,12 @@ its own repository and takes this package at a release tag:
     under reduced motion.
   `Button` takes `loading`: pressed no more, said busy, its module's small drawing where its icon stood. A consumer names `dist/iso` as a source
   beside `dist/button` (`@source "<path to>/node_modules/eemh-design/dist/iso";`) and imports `eemh-design/iso.css` once.
+- `src/view-cube/` (`eemh-design/view-cube`, 23.10.2026, the owner: "renderdaki ve mies deki viewcube farklı. renderdakini baz
+  alalım"): Revit's view cube, Render's moved here whole so Render and Mies draw one (three.js an optional peer). `ViewCube` (a
+  renderer of its own: the shaded cube seen orthographically, its 26 zones lit under the pointer, the compass ring at its foot;
+  `pick`, `orbit` handed back), `cubeLook` (its look from the tokens, the design's own where a host defines none), `cssColor`
+  (a token expression as three.js reads it) and `isDark`. It stands in three.js's frame (+Y up, front +Z); a host whose model does
+  not turns what it hands it and what it is handed. v0.9.4 (16.12.2026): back as it was before 3d13779, Mies's 3D draws it.
 - v0.9.0 (24.10.2026, TASARIM-DILI §8 "`--chart-1…5` emekliliği"): the old chart colours `--chart-1`…`--chart-5` are gone from
   `tokens/color.json` (both themes) and their two marks from `pairs.json`. Every room had moved to `--viz-1…6` (step 2 of the design
   language); on 24.10 no consumer named them (`git grep` over every repository that took this

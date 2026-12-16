@@ -37,7 +37,7 @@ test("dist/'s code matches a fresh compile of src/, every module of it, and hold
   try {
     execFileSync(process.execPath, [path.join(root, "node_modules", "typescript", "bin", "tsc"), "-p", path.join(root, "tsconfig.json"), "--outDir", work]);
     const fresh = compiled(work);
-    assert.ok(fresh.includes(path.join("lanes", "scale.js")));
+    assert.ok(fresh.includes(path.join("view-cube", "index.js")) && fresh.includes(path.join("lanes", "scale.js")));
     for (const name of fresh) {
       const committed = readFileSync(path.join(root, "dist", name), "utf8");
       assert.equal(committed, readFileSync(path.join(work, name), "utf8"), `dist/${name} differs from a fresh compile`);
