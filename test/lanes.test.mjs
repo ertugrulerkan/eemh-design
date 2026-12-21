@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { TimeLanes } from "eemh-design/lanes";
-import { everyTick, monthAt, ROUND_TICKS, RUN_STEPS, secondsOf, STEPS_MS, tickOf, ticks, timed, trough } from "eemh-design/lanes/scale";
+import { everyTick, monthAt, ROUND_TICKS, RUN_STEPS, secondsOf, STEPS_MS, tickOf, ticks, timed, trough, within } from "eemh-design/lanes/scale";
 
 test("the deepest a running total goes is the month the money needed peaks; none when it never goes under nought", () => {
   assert.deepEqual(trough([-52, -52.1, -60.4, -58, 3]), { at: 2, value: -60.4 });
@@ -22,10 +22,24 @@ test("a lane writes its months far enough apart, and a point names the month und
   assert.equal(everyTick(40), 1);
   // a run's tenths of a second written every half second where they stand 9 px apart, every fifth tenth
   assert.equal(everyTick(9, 40, ROUND_TICKS), 5);
-  assert.equal(everyTick(0.1, 40, ROUND_TICKS), 100);
+  // past the last round step the words still stand apart: ten years at half width in a studio's narrow lane, a long run
+  assert.equal(everyTick(0.1, 40, ROUND_TICKS), 500);
+  assert.equal(everyTick(0.67), 48);
+  for (const width of [0.001, 0.02, 0.3, 1, 7]) {
+    assert.ok(everyTick(width) * width >= 30 && everyTick(width, 40, ROUND_TICKS) * width >= 40, String(width));
+  }
+  assert.equal(everyTick(0), 24);
   assert.equal(monthAt(0, 0, 10, 35), 0);
   assert.equal(monthAt(95, 20, 10, 35), 11);
   assert.equal(monthAt(10_000, 0, 10, 35), 34);
+});
+
+test("an event in a bar's card, which React hands the strip though the card stands elsewhere in the page, is not the strip's", () => {
+  const bar = {}, card = {};
+  const strip = { contains: (node) => node === bar || node === strip };
+  assert.equal(within({ currentTarget: strip, target: bar }), true);
+  assert.equal(within({ currentTarget: strip, target: strip }), true);
+  assert.equal(within({ currentTarget: strip, target: card }), false);
 });
 
 test("what ran stands on its run's clock where each began, for as long as it took, one without both its times left off", () => {

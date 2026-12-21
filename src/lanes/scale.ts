@@ -19,11 +19,19 @@ export function ticks(low: number, high: number, count = 5): number[] {
 }
 
 /* Every how many steps a lane writes its step, so two words stand at least `least` px apart: months by the quarter and the year,
-   any other time by the round tens. */
+   any other time by the round tens. Past the last of them the count goes on by twos (48, 96 months), fives and tens (200, 500,
+   1000 steps), so a long time in a narrow lane is written thinner, never over itself; a lane with no width yet, by the last. */
 export const MONTH_TICKS = [1, 2, 3, 6, 12, 24];
 export const ROUND_TICKS = [1, 2, 5, 10, 20, 50, 100];
 export function everyTick(width: number, least = 30, among: readonly number[] = MONTH_TICKS): number {
-  return among.find((n) => n * width >= least) ?? among[among.length - 1];
+  const last = among[among.length - 1];
+  const found = among.find((n) => n * width >= least);
+  if (found !== undefined || !(width > 0)) return found ?? last;
+  const round = Number.isInteger(Math.log10(last));
+  for (let ten = 1; ; ten *= 10) {
+    const next = (round ? [2, 5, 10] : [2, 4, 8, 16]).map((m) => m * ten * last).find((n) => n * width >= least);
+    if (next !== undefined) return next;
+  }
 }
 
 /* The deepest a running total goes under nought and the month it does (the most money a project needs before it pays back), none
@@ -33,6 +41,11 @@ export function trough(totals: number[]): { at: number; value: number } | null {
   totals.forEach((one, k) => { if (one < 0 && (at < 0 || one < totals[at])) at = k; });
   return at < 0 ? null : { at, value: totals[at] };
 }
+
+/* Whether an event is the element's own page's: React hands a portal's events (a popover's card) up its own tree too, to an element
+   that does not hold what they happened on. */
+export const within = (event: { currentTarget: { contains(node: never): boolean }; target: unknown }): boolean =>
+  event.currentTarget.contains(event.target as never);
 
 /* The step under a point of a lane drawn `width` px a step, moved `moved` px along, within its steps. */
 export function monthAt(x: number, moved: number, width: number, months: number): number {

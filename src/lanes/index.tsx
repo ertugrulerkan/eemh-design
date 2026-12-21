@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "
 import { Button } from "../button/index.js";
 import { EASE_OUT } from "../button/registry/lib/ease.js";
 import { cn } from "../button/registry/lib/utils.js";
-import { AT_ONE, everyTick, monthAt, ROUND_TICKS, ZOOMS } from "./scale.js";
+import { AT_ONE, everyTick, monthAt, ROUND_TICKS, within, ZOOMS } from "./scale.js";
 
 /* Time as the rooms draw it, the panel's trace waterfall (the owner's example, 22-23.10.2026: kobra.systems' trace waterfall): a row
    for each stretch of work, its bar from its first step for its steps with what it costs, brings or took beside it. One axis,
@@ -93,12 +93,15 @@ export function TimeLanes({ lanes, at, tick, words, locale, under }: {
   const [hover, setHover] = useState<number | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const drag = useRef<{ x: number; from: number } | null>(null);
+  // a bar's card hangs from the strip in React's tree while it stands elsewhere in the page: what the pointer and the keys do in the
+  // card (its words selected, its links, a caret moved) is the card's, never the strip's
   const down = (event: PointerEvent<HTMLDivElement>) => {
-    if (most <= 0 || (event.target as HTMLElement).closest("button")) return;
+    if (most <= 0 || !within(event) || (event.target as HTMLElement).closest("button")) return;
     drag.current = { x: event.clientX, from: moved };
     event.currentTarget.setPointerCapture(event.pointerId);
   };
   const move = (event: PointerEvent<HTMLDivElement>) => {
+    if (!within(event)) { setHover(null); return; }
     const box = event.currentTarget.getBoundingClientRect();
     if (drag.current) setShift(Math.min(Math.max(drag.current.from - (event.clientX - drag.current.x), 0), most));
     if (width > 0) setHover(monthAt(event.clientX - box.left, moved, width, months));
@@ -136,10 +139,11 @@ export function TimeLanes({ lanes, at, tick, words, locale, under }: {
           ))}
           {under?.marks && room.height > 0 ? under.marks(seen) : null}
         </div>
-        <div ref={lane} tabIndex={most > 0 ? 0 : -1} aria-label={words.lane}
+        <div ref={lane} role="group" tabIndex={most > 0 ? 0 : -1} aria-label={words.lane}
           onPointerDown={down} onPointerMove={move} onPointerLeave={() => { setHover(null); drag.current = null; }}
           onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}
           onKeyDown={(event) => {
+            if (!within(event)) return;
             if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
               event.preventDefault();
               setShift(Math.min(Math.max(moved + (event.key === "ArrowRight" ? 1 : -1) * width * 3, 0), most));

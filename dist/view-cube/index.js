@@ -155,6 +155,9 @@ export class ViewCube {
         this.renderer.render(this.scene, this.camera);
     }
     dispose() {
+        if (this.press?.dragging)
+            this.handlers.orbitEnd();
+        this.press = null;
         this.canvas.remove();
         for (const m of this.cube.material) {
             m.map?.dispose();
@@ -193,6 +196,8 @@ export class ViewCube {
     }
     onMove = (e) => {
         if (this.press) {
+            if (e.pointerId !== this.press.pointer)
+                return;
             const dx = e.clientX - this.press.x, dy = e.clientY - this.press.y;
             if (!this.press.dragging && Math.hypot(dx, dy) < 3)
                 return;
@@ -209,16 +214,16 @@ export class ViewCube {
         this.light(this.zoneAt(e));
     };
     onDown = (e) => {
-        if (e.button !== 0)
+        if (e.button !== 0 || this.press)
             return;
         this.canvas.setPointerCapture(e.pointerId);
-        this.press = { x: e.clientX, y: e.clientY, dragging: false };
+        this.press = { pointer: e.pointerId, x: e.clientX, y: e.clientY, dragging: false };
     };
     onUp = (e) => {
         const press = this.press;
-        this.press = null;
-        if (!press)
+        if (!press || e.pointerId !== press.pointer)
             return;
+        this.press = null;
         if (press.dragging) {
             this.handlers.orbitEnd();
             return;

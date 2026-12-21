@@ -50,3 +50,32 @@ test("red: a cube let go gives its renderer's WebGL context up at once, never wa
   new ViewCube({}, () => renderer).dispose();
   assert.deepEqual(calls, ["dispose", "context lost"]);
 });
+
+test("a second finger during a drag is neither a click nor the drag's end, and the drag's end is always said", async () => {
+  const { ViewCube } = await import("../dist/view-cube/index.js");
+  globalThis.window ??= { devicePixelRatio: 1 };
+  const on = {}, said = [];
+  const canvas = { style: {}, remove() {}, addEventListener: (type, handler) => { on[type] = handler; }, setPointerCapture() {},
+    getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }) };
+  const renderer = { domElement: canvas, setPixelRatio() {}, setClearColor() {}, render() {}, dispose() {}, forceContextLoss() {} };
+  const cube = new ViewCube({ pick: () => said.push("pick"), orbit: () => said.push("orbit"), orbitStart: () => said.push("start"), orbitEnd: () => said.push("end") }, () => renderer);
+  cube.camera.position.set(0, 0, 10);
+  cube.camera.updateMatrixWorld();
+  const at = (type, pointerId, clientX) => on[type]({ type, pointerId, button: 0, clientX, clientY: 50 });
+  at("pointerdown", 1, 50);
+  at("pointermove", 1, 60);
+  at("pointerdown", 2, 50);
+  at("pointermove", 2, 90);
+  at("pointerup", 2, 50);
+  assert.deepEqual(said, ["start", "orbit"]);
+  at("pointermove", 1, 70);
+  at("pointerup", 1, 70);
+  assert.deepEqual(said, ["start", "orbit", "orbit", "end"]);
+  // a press alone is still a click, and a cube let go in a drag says its end
+  at("pointerdown", 3, 50);
+  at("pointerup", 3, 50);
+  at("pointerdown", 4, 50);
+  at("pointermove", 4, 60);
+  cube.dispose();
+  assert.deepEqual(said.slice(4), ["pick", "start", "orbit", "end"]);
+});

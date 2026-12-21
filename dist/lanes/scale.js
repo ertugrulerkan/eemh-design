@@ -11,7 +11,16 @@ export function ticks(low, high, count = 5) {
 export const MONTH_TICKS = [1, 2, 3, 6, 12, 24];
 export const ROUND_TICKS = [1, 2, 5, 10, 20, 50, 100];
 export function everyTick(width, least = 30, among = MONTH_TICKS) {
-    return among.find((n) => n * width >= least) ?? among[among.length - 1];
+    const last = among[among.length - 1];
+    const found = among.find((n) => n * width >= least);
+    if (found !== undefined || !(width > 0))
+        return found ?? last;
+    const round = Number.isInteger(Math.log10(last));
+    for (let ten = 1;; ten *= 10) {
+        const next = (round ? [2, 5, 10] : [2, 4, 8, 16]).map((m) => m * ten * last).find((n) => n * width >= least);
+        if (next !== undefined)
+            return next;
+    }
 }
 export function trough(totals) {
     let at = -1;
@@ -19,6 +28,7 @@ export function trough(totals) {
         at = k; });
     return at < 0 ? null : { at, value: totals[at] };
 }
+export const within = (event) => event.currentTarget.contains(event.target);
 export function monthAt(x, moved, width, months) {
     return Math.min(months - 1, Math.max(0, Math.floor((x + moved) / Math.max(width, 1e-9))));
 }

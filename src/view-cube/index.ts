@@ -141,7 +141,7 @@ export class ViewCube {
   private turned = new Quaternion(NaN, 0, 0, 0);
   private dirty = true;
   private size = 0;
-  private press: { x: number; y: number; dragging: boolean } | null = null;
+  private press: { pointer: number; x: number; y: number; dragging: boolean } | null = null;
   private ray = new Raycaster();
 
   /** `renderer`: how its renderer is made, where a host makes every renderer one way (Mies's, which says a browser without WebGL in
@@ -219,6 +219,9 @@ export class ViewCube {
   }
 
   dispose() {
+    // let go in the middle of a drag, the host is told the drag ended
+    if (this.press?.dragging) this.handlers.orbitEnd();
+    this.press = null;
     this.canvas.remove();
     for (const m of this.cube.material as MeshBasicMaterial[]) { m.map?.dispose(); m.dispose(); }
     (this.ring.material as MeshBasicMaterial).map?.dispose();
@@ -250,6 +253,7 @@ export class ViewCube {
 
   private onMove = (e: PointerEvent) => {
     if (this.press) {
+      if (e.pointerId !== this.press.pointer) return;
       const dx = e.clientX - this.press.x, dy = e.clientY - this.press.y;
       if (!this.press.dragging && Math.hypot(dx, dy) < 3) return;
       if (!this.press.dragging) { this.press.dragging = true; this.light(null); this.handlers.orbitStart(); }
@@ -262,15 +266,17 @@ export class ViewCube {
   };
 
   private onDown = (e: PointerEvent) => {
-    if (e.button !== 0) return;
+    // one press at a time: a second finger down during a drag would take the drag's place, and its lifting be a click, the drag's
+    // end never said
+    if (e.button !== 0 || this.press) return;
     this.canvas.setPointerCapture(e.pointerId);
-    this.press = { x: e.clientX, y: e.clientY, dragging: false };
+    this.press = { pointer: e.pointerId, x: e.clientX, y: e.clientY, dragging: false };
   };
 
   private onUp = (e: PointerEvent) => {
     const press = this.press;
+    if (!press || e.pointerId !== press.pointer) return;
     this.press = null;
-    if (!press) return;
     if (press.dragging) { this.handlers.orbitEnd(); return; }
     const zone = this.zoneAt(e);
     if (zone && e.type === "pointerup") this.handlers.pick(zone);

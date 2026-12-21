@@ -8,6 +8,12 @@ export declare function trough(totals: number[]): {
     at: number;
     value: number;
 } | null;
+export declare const within: (event: {
+    currentTarget: {
+        contains(node: never): boolean;
+    };
+    target: unknown;
+}) => boolean;
 export declare function monthAt(x: number, moved: number, width: number, months: number): number;
 export declare const STEPS_MS: number[];
 export declare const RUN_STEPS = 48;
